@@ -1,0 +1,38 @@
+rules_version = '2';
+// Bagatelle scorebook rules. Paste into Firebase > Firestore Database > Rules, then Publish.
+// Only phones that have opened the family app (anonymous sign-in) can read or write.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function smallDoc() { return request.resource.data.size() <= 20; }
+
+    match /players/{id} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && smallDoc()
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 30;
+      allow delete: if signedIn();
+    }
+    match /scores/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && smallDoc()
+        && request.resource.data.total is int
+        && request.resource.data.total >= 0
+        && request.resource.data.total <= 5000
+        && request.resource.data.date is string;
+      allow update: if signedIn() && smallDoc()
+        && request.resource.data.total == resource.data.total
+        && request.resource.data.playerId == resource.data.playerId;
+      allow delete: if signedIn();
+    }
+    match /seasons/{id} {
+      allow read: if signedIn();
+      allow write: if signedIn();
+    }
+    match /config/{id} {
+      allow read: if signedIn();
+      allow write: if signedIn();
+    }
+  }
+}

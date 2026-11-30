@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E3B2C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bagatelle">
+<meta name="robots" content="noindex, nofollow">
+<title>Bagatelle Leaderboard</title>
+<meta name="description" content="The family bagatelle leaderboard for the Lindsay, Milne and Adamson families.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bagatelle Leaderboard">
+<meta property="og:description" content="The family bagatelle leaderboard. Add yourself and start rolling.">
+<meta property="og:url" content="https://jonnieadamson.github.io/bagatelle/">
+<meta property="og:image" content="https://jonnieadamson.github.io/bagatelle/icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 class="marquee">Bagatelle</h1>
+    <p class="tagline">The family leaderboard</p>
+    <div class="deco-rule" aria-hidden="true"><i></i></div>
+    <button class="me-btn" id="meBtn" type="button"><span id="meName">Who’s at the board?</span></button>
+  </header>
+  <div id="banners" aria-live="polite"></div>
+  <main id="view"></main>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="inner">
+    <button class="tab" data-tab="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="9.5" r="2"/></svg>Play</button>
+    <button class="tab" data-tab="verify" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 1.8 3 .2.9 2.9 2.2 2-1 2.9 1 2.9-2.2 2-.9 2.9-3 .2L12 21l-2.4-1.8-3-.2-.9-2.9-2.2-2 1-2.9-1-2.9 2.2-2 .9-2.9 3-.2z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>Verify<span class="badge" id="verifyBadge" hidden></span></button>
+    <button class="tab" data-tab="leaders" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3.2 4M16 6h3a3 3 0 0 1-3.2 4M12 13v4M8 20h8"/></svg>Leaders</button>
+    <button class="tab" data-tab="players" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.7.2 4.5 2 4.5 4.5"/></svg>Players</button>
+    <button class="tab" data-tab="club" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l3.5 9L12 21l-3.5-9z"/><path d="M4 12h16"/></svg>Club</button>
+  </div>
+</nav>
+<div id="fs" hidden role="dialog" aria-label="Playing the board"></div>
+
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
